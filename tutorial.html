@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mock Market Maker | Tutorial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <h1>Mock Market Maker Guide</h1>
+        <p class="subtitle">Learn the mechanics, the strategy, and the quant mindset.</p>
+      </div>
+      <div class="topbar-actions">
+        <a class="button-link" href="index.html">Back to Game</a>
+      </div>
+    </header>
+
+    <main class="tutorial">
+      <section class="tutorial-hero">
+        <a class="back-link" href="index.html">&lt;- Back to trading</a>
+        <h1>Quickstart</h1>
+        <p class="subtitle">You make money by capturing spread, controlling risk, and adapting to market regimes.</p>
+        <ul class="tutorial-list">
+          <li><strong>Set your quotes</strong> with spread + skew based on inventory and volatility.</li>
+          <li><strong>Monitor Greeks</strong> and keep delta/vega inside limits.</li>
+          <li><strong>Hedge fast</strong> when trends or vol spikes appear.</li>
+          <li><strong>Use the event log</strong> to spot adverse selection and adjust.</li>
+        </ul>
+      </section>
+
+      <section class="tutorial-grid">
+        <div class="tutorial-card">
+          <h3>Core Loop</h3>
+          <p>Quote two-sided markets, absorb flow, manage inventory, and hedge Greeks to protect PnL.</p>
+          <ul class="tutorial-list">
+            <li><strong>Spread</strong>: wider = safer, tighter = more fills.</li>
+            <li><strong>Skew</strong>: lean quotes to reduce inventory risk.</li>
+            <li><strong>Speed</strong>: react quickly after regime shifts.</li>
+          </ul>
+        </div>
+        <div class="tutorial-card">
+          <h3>Options Basics</h3>
+          <p>Options expose delta, gamma, vega, and theta. Your job is to keep them inside limits.</p>
+          <ul class="tutorial-list">
+            <li><strong>Delta</strong>: directional exposure.</li>
+            <li><strong>Gamma</strong>: how fast delta changes.</li>
+            <li><strong>Vega</strong>: sensitivity to implied vol.</li>
+            <li><strong>Theta</strong>: time decay.</li>
+          </ul>
+        </div>
+        <div class="tutorial-card">
+          <h3>Risk Controls</h3>
+          <p>Limits prevent blowups. Breaches cost score and may end the scenario.</p>
+          <ul class="tutorial-list">
+            <li><strong>Delta</strong>: hedge with spot quickly.</li>
+            <li><strong>Vega</strong>: avoid long vol in spikes.</li>
+            <li><strong>Gamma</strong>: watch near-expiry options.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="tutorial-grid">
+        <div class="tutorial-card">
+          <h3>Options MM Mode</h3>
+          <p>In MM mode you quote options and flow hits you. Tight quotes win spread but invite toxicity.</p>
+          <ul class="tutorial-list">
+            <li><strong>Width</strong>: control how aggressive your quotes are.</li>
+            <li><strong>Skew</strong>: shade quotes to align with inventory.</li>
+            <li><strong>Expiry focus</strong>: override per-expiry risk.</li>
+          </ul>
+        </div>
+        <div class="tutorial-card">
+          <h3>How You Win</h3>
+          <p>Win by keeping a steady PnL and completing objectives without hard breaches.</p>
+          <ul class="tutorial-list">
+            <li><strong>Objective 1</strong>: hold safe delta or tight spreads.</li>
+            <li><strong>Objective 2</strong>: maintain vega bounds in MM mode.</li>
+            <li><strong>Score</strong>: PnL minus penalties plus bonuses.</li>
+          </ul>
+        </div>
+        <div class="tutorial-card">
+          <h3>Common Mistakes</h3>
+          <p>Spot the traps before they drain your score.</p>
+          <ul class="tutorial-list">
+            <li><strong>Too tight</strong> during toxic flow.</li>
+            <li><strong>Over-hedging</strong> in calm regimes.</li>
+            <li><strong>Ignoring gamma</strong> near expiry.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="tutorial-card">
+        <h3>Winning Frameworks</h3>
+        <ul class="tutorial-list">
+          <li><strong>Quote Discipline</strong>: widen in volatility, tighten in calm; skew toward inventory reduction.</li>
+          <li><strong>Inventory Loop</strong>: if delta > limit x 0.6, hedge; if < 0.3, let mean reversion work.</li>
+          <li><strong>Gamma Control</strong>: reduce near-expiry options when vol is rising.</li>
+          <li><strong>Regime Adaptation</strong>: switch from spread capture to defense on news shocks.</li>
+          <li><strong>Flow Awareness</strong>: toxic spikes mean your best price may be last price.</li>
+        </ul>
+      </section>
+
+      <section class="tutorial-card">
+        <h3>Think Like a Quant</h3>
+        <div class="callout">
+          You are optimizing expected value under risk, not trying to predict every tick.
+        </div>
+        <ul class="tutorial-list">
+          <li><strong>Probabilistic</strong>: focus on odds, not certainty.</li>
+          <li><strong>Risk-adjusted</strong>: prefer stable PnL over big swings.</li>
+          <li><strong>Signal vs noise</strong>: adapt only when regimes truly shift.</li>
+          <li><strong>Diagnostics</strong>: use toxic flow metrics as edge alarms.</li>
+        </ul>
+      </section>
+
+      <section class="tutorial-grid">
+        <div class="tutorial-card">
+          <h3>Learning Path</h3>
+          <ul class="tutorial-list">
+            <li><strong>Step 1</strong>: Bid/ask, spread, and inventory risk.</li>
+            <li><strong>Step 2</strong>: Options pricing and Greek intuition.</li>
+            <li><strong>Step 3</strong>: Volatility regimes and adverse selection.</li>
+            <li><strong>Step 4</strong>: Market microstructure and flow toxicity.</li>
+          </ul>
+        </div>
+        <div class="tutorial-card">
+          <h3>Resources</h3>
+          <ul class="resource-list">
+            <li><a href="https://www.investopedia.com/terms/m/marketmaker.asp" target="_blank" rel="noreferrer">Market Making (Investopedia)</a></li>
+            <li><a href="https://www.investopedia.com/terms/b/blackscholes.asp" target="_blank" rel="noreferrer">Black-Scholes Overview</a></li>
+            <li><a href="https://www.investopedia.com/terms/g/greeks.asp" target="_blank" rel="noreferrer">Option Greeks Basics</a></li>
+            <li><a href="https://en.wikipedia.org/wiki/Market_microstructure" target="_blank" rel="noreferrer">Market Microstructure (Wikipedia)</a></li>
+            <li><a href="https://www.investopedia.com/terms/v/volatility.asp" target="_blank" rel="noreferrer">Volatility Primer</a></li>
+            <li><a href="https://www.investopedia.com/terms/r/riskmanagement.asp" target="_blank" rel="noreferrer">Risk Management Basics</a></li>
+          </ul>
+        </div>
+        <div class="tutorial-card">
+          <h3>Practice Checklist</h3>
+          <ul class="tutorial-list">
+            <li><strong>Before start</strong>: check regime, set spread, set skew.</li>
+            <li><strong>During play</strong>: watch delta, vega, toxic rate.</li>
+            <li><strong>After event</strong>: widen quotes, hedge quickly.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
